@@ -2,7 +2,7 @@
 Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Bluetooth Game Controller
 ## Parts Needed
 - Tandy Deluxe Joystick or [IBM PCjr Joystick](https://www.ebay.com/itm/176934143079)
-- [Firebeetle ESP32-C6](https://www.digikey.com/en/products/detail/dfrobot/DFR1075/24344261)
+- [FireBeetle 2 ESP32-C6 IoT 4MB](https://www.dfrobot.com/product-2771.html)
 - [Type-C Chassis 2 Pin Type-C Socket Connector Waterproof Jack](https://www.amazon.com/dp/B0C88S67Q7)
 - [18500 Rechargeable Lithium Batteriy with Flat Top](https://www.amazon.com/dp/B0F9T2K3X3)
 ## Loading the ESP32 Code
