@@ -8,7 +8,9 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Bluetooth Game Con
 - [Type-C Chassis 2 Pin Type-C Socket Connector Waterproof Jack](https://www.amazon.com/dp/B0C88S67Q7)
 - [18500 Rechargeable Lithium Batteriy with Flat Top](https://www.amazon.com/dp/B0F9T2K3X3)
 - [Double Sided Tape](https://www.amazon.com/dp/B0B2P69ZB3)
-## Hardware Modifications
+
+## Configuring the ESP32
+## Joystick Modifications
 - ### Removing the Joystick Cable
   So you want a bluetooth joystick?  That means no wires, so you need to remove that big ugly cable that connects the joystick to your computer.
   - Unscrew the bottom from the top of the joystick case to reveal the cable connection into the joystick.
@@ -17,22 +19,22 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Bluetooth Game Con
   
     The following reference image is showing the cable connections for an IBM PCjr Joystick.  A Tandy Deluxe Joystick will have the cable wired to slightly different locations.  But you still want to disconnect those locations so you can remove the cable.
     ![Connection Points to unsolder](20260704_222240.jpg)
-- ### Rewiring the IBM PCjr Joystick to work on a Color Computer
-  If you are modifying an IBM PCjr Joystick, be sure to 
+
+    If you are modifying an IBM PCjr Joystick, be sure to remove **both** red wire connections from the potentiometer lead in the diagram above, not just the wire running from the input cable. The section that covers wiring the ESP32 will explain how to connect the wiring to the ESP32.
+    
 - ### Installing the USB Port
   - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
 - ### Wiring the Joystick to the ESP32
   ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
 - ### Installing the Battery
   ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
-## Software Setup
-### Loading the ESP32 Code
-### Using Your new Joystick
-### Bluetooth Pairing
-### Battery Charging
+
+## Using Your new Joystick
+- ### Bluetooth Pairing
+- ### Battery Charging
 
 ## Wish List
 Here are some opportunities to improve this project
-### Charging LED Indicator
-### ESP32 Reset button
-### Sketch Loading using the USB Port
+- ### Charging LED Indicator
+- ### ESP32 Reset button
+- ### Sketch Loading using the USB Port
