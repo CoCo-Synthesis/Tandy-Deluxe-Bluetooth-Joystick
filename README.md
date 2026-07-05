@@ -15,10 +15,10 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Bluetooth Game Con
     ![Before Cable Removal](20250926_204605.jpg)
   - You will need to unsolder all the wires that run directly from the cable to the various hardware contacts on the joystick, then remove the cable.  You can keep it for later if you ever decide to go back to a wired joystick.  (I saved mine for a future project where I am converting a single button Deluxe Joystick to a two button Deluxe Joystick.)
   
-    The following reference image is showing the cable connections for an IBM PC Jr. Joystick.  A Tandy Deluxe Joystick will have the cable wired to slightly different locations.  But you still want to disconnect those locations so you can remove the cable.
-    ![Connection Points to unsolder](20250926_204605.jpg)
-- ### Rewiring the IBM PC Jr. Joystick to work on a Color Computer
-  If you are modifying an IBM PC Jr. Joystick, be sure to
+    The following reference image is showing the cable connections for an IBM PCjr Joystick.  A Tandy Deluxe Joystick will have the cable wired to slightly different locations.  But you still want to disconnect those locations so you can remove the cable.
+    ![Connection Points to unsolder](1000012642.jpg)
+- ### Rewiring the IBM PCjr Joystick to work on a Color Computer
+  If you are modifying an IBM PCjr Joystick, be sure to 
 - ### Installing the USB Port
   - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
 - ### Wiring the Joystick to the ESP32
