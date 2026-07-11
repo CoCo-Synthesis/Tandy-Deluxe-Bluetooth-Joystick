@@ -9,7 +9,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Bluetooth Game Con
 - [18500 Rechargeable Lithium Batteriy with Flat Top](https://www.amazon.com/dp/B0F9T2K3X3)
 - [Double Sided Tape](https://www.amazon.com/dp/B0B2P69ZB3)
 
-## Configuring the ESP32
+## Configuring the ESP32 
 ## Joystick Modifications
 - ### Removing the Joystick Cable
   So you want a bluetooth joystick?  That means no wires, so you need to remove that big ugly cable that connects the joystick to your computer.
