@@ -23,6 +23,9 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
     If you are modifying an IBM PCjr Joystick, be sure to remove **both** red wire connections from the potentiometer lead in the diagram above, not just the wire running from the input cable. The section that covers wiring the ESP32 will explain how to connect the wiring to the ESP32.
     
 - ### Installing the USB Port
+  - ![Existing Joystick Cable Opening](Existing Cable Opening.jpg)
+  - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
+  - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
   - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
 - ### Wiring the Joystick, USB Port and Battery to the ESP32
   Below is the wiring diagram that shows you how the wiring of all the components connect to each other and the ESP32 Firebeetle 2.0.  (Your wire colors may vary.)
