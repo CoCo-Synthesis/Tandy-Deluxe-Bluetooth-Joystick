@@ -24,7 +24,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
     
 - ### Installing the USB Port
   - ![Existing Joystick Cable Opening](Existing%20Cable%20Opening.jpg)
-  - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
+  - ![Cable Opening Modified for USB Port](Cable%20Opening%20Modified%20for%20USB%20Port.jpg)
   - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
   - ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
 - ### Wiring the Joystick, USB Port and Battery to the ESP32
