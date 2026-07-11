@@ -27,6 +27,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   - ![Cable Opening Modified for USB Port](Cable%20Opening%20Modified%20for%20USB%20Port.jpg)
   - ![USB Power Port Connector](USB%20Power%20Port%20Connector.jpg)
   - ![Modified USB Power Port Connector](USB%20Power%20Port%20Connector%20clipped.jpg)
+  - ![USB Power Port Installed](USB%20Port%20Installed.jpg)
 - ### Wiring the Joystick, USB Port and Battery to the ESP32
   Below is the wiring diagram that shows you how the wiring of all the components connect to each other and the ESP32 Firebeetle 2.0.  (Your wire colors may vary.)
   ![Wiring Diagram](Wiring%20Diagram%20sideways%20-%20with%20connections%20drawn.png)
