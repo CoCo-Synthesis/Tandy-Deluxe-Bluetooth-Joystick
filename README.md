@@ -23,8 +23,10 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
     If you are modifying an IBM PCjr Joystick, be sure to remove **both** red wire connections from the potentiometer lead in the diagram above, not just the wire running from the input cable. The section that covers wiring the ESP32 will explain how to connect the wiring to the ESP32.
     
 - ### Installing the USB Port
-  - ![Existing Joystick Cable Opening](Existing%20Cable%20Opening.jpg)
-  - ![Cable Opening Modified for USB Port](Cable%20Opening%20Modified%20for%20USB%20Port.jpg)
+  - In order to install a USB Power Port that will be used to recharge the battery on the wireless joystick, we will be modifying the existing cutout on the joystick case that was used for the input cable. 
+  ![Existing Joystick Cable Opening](Existing%20Cable%20Opening.jpg)
+  - Using a rectangular hand file, add a rectangular notch to the existing cable cutout.  The notch should be horizontally centered on the existing cutout, and should increase the height of the existing cutout so that the cutout is 12mm in total, and the extension notch should be 4 mm in width.
+  ![Cable Opening Modified for USB Port](USB%20Cutout%20Dimensions.png)
   - ![USB Power Port Connector](USB%20Power%20Port%20Connector.jpg)
   - ![Modified USB Power Port Connector](USB%20Power%20Port%20Connector%20clipped.jpg)
   - ![USB Power Port Installed](USB%20Port%20Installed.jpg)
