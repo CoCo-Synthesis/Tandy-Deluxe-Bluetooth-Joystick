@@ -35,8 +35,10 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   Below is the wiring diagram that shows you how the wiring of all the components connect to each other and the ESP32 Firebeetle 2.0.  (Your wire colors may vary.)
   ![Wiring Diagram](Supporting%20Images/Wiring%20Diagram%20sideways%20-%20with%20connections%20drawn.png)
 - ### Securing the ESP32
+  Secure your wired ESP32 in the location indicated in the image below.  I used a piece of double sided tape to secure the ESP32 to the side of the case.
   ![Before and After Bluetooth Conversion](Supporting%20Images/ESP%20Board%20Placement.jpg)
 - ### Installing the Battery
+  Secure the 18500 Battery to the location indicated in the image below.  I used a piece of double sided tape to secure the battery to the corner of the case.  You want it as far into the corner as possible.  I also used some transparent tape to secure the battery wires  to the case so that they don't interfere with the Joystick internals.
   ![Before and After Bluetooth Conversion](Supporting%20Images/18500%20Battery%20Placement.jpg)
 
 ## Using Your new Joystick
