@@ -10,6 +10,163 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 - [Double Sided Tape](https://www.amazon.com/dp/B0B2P69ZB3)
 
 ## Configuring the ESP32 
+  Installing ESP32_BLE_Gamepad_PCB.ino onto a FireBeetle 2 ESP32-C6
+  What You'll Need:
+  - FireBeetle 2 ESP32-C6
+  - USB-C data cable (not a charge-only cable)
+  - Windows PC
+  
+  ### Step 1 – Install Arduino IDE
+  - Download the latest Arduino IDE 2.x from the Arduino website.
+  - Install it using the default options.
+  - After installation, launch Arduino IDE.
+  
+  ### Step 2 – Install ESP32 Board Support
+  - Arduino does not include ESP32 support by default.
+  - In Arduino IDE:
+    
+    - File → Preferences
+    
+    - Locate:
+    
+      Additional Boards Manager URLs
+    
+    - Add:
+    
+      https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    
+    - Click OK.
+  
+  ### Step 3 – Install the ESP32 Package
+  - Select:
+    Tools → Board → Boards Manager
+  - Search for:
+    ESP32
+  - Install:
+    ESP32 by Espressif Systems
+
+    This download is fairly large and may take several minutes.
+  
+  ### Step 4 – Install the Required Library
+  
+  This sketch requires the BleGamepad library.
+  
+  Select:
+  
+  Sketch → Include Library → Manage Libraries
+  
+  Search for:
+  
+  BleGamepad
+  
+  Install:
+  
+  ESP32 BLE Gamepad by lemmingDev
+  
+  Wait for the installation to complete.
+  
+  ### Step 5 – Connect the FireBeetle
+  
+  Connect the FireBeetle to your computer using the USB-C cable.
+  
+  Wait a few seconds for Windows to recognize the board.
+  
+  ### Step 6 – Select the Board
+  
+  Select:
+  
+  Tools → Board
+  
+  Choose:
+  
+  DFRobot FireBeetle 2 ESP32-C6
+  
+  If your version of the ESP32 package does not list that exact board, select:
+  
+  ESP32C6 Dev Module
+  
+  Both should work correctly.
+  
+  ### Step 7 – Select the COM Port
+  
+  Select:
+  
+  Tools → Port
+  
+  Choose the COM port assigned to the FireBeetle.
+  
+  Example:
+  
+  COM6
+  
+  If no COM port appears:
+  
+  Verify you are using a USB data cable.
+  Disconnect and reconnect the board.
+  Restart Arduino IDE.
+  ### Step 8 – Verify Board Settings
+  
+  The defaults are generally fine, but verify these settings:
+  
+  Setting	Value
+  USB CDC On Boot	Enabled
+  Flash Size	4MB
+  Upload Speed	921600 (or Default)
+  Port	Your COM Port
+  
+  Everything else can remain at its default value.
+  
+  ### Step 9 – Open the Sketch
+  
+  Select:
+  
+  File → Open
+  
+  Open:
+  
+  ESP32_BLE_Gamepad_PCB.ino
+  
+  Arduino will automatically open the sketch.
+  
+  ### Step 10 – Compile the Sketch
+  
+  Click the Verify button (✓).
+  
+  The IDE will compile the project.
+  
+  If everything is installed correctly, compilation should complete without errors.
+  
+  If you receive an error such as:
+  
+  BleGamepad.h: No such file or directory
+  
+  the BleGamepad library was not installed correctly.
+  
+  ### Step 11 – Upload the Sketch
+  
+  Click the Upload button (→).
+  
+  Arduino will:
+  
+  Compile the sketch
+  Connect to the FireBeetle
+  Upload the firmware
+  Restart the board
+  
+  When complete, you'll see:
+  
+  Done uploading.
+  
+  The program begins running immediately.
+  
+  ### Step 12 – Verify Operation
+  
+  Once the sketch is running, the FireBeetle advertises itself over Bluetooth as:
+  
+  **Tandy Deluxe Joystick**
+
+
+
 ## Joystick Modifications
 - ### Removing the Joystick Cable
   So you want a bluetooth joystick?  That means no wires, so you need to remove that big ugly cable that connects the joystick to your computer.
@@ -43,6 +200,18 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 
 ## Using Your new Joystick
 - ### Bluetooth Pairing
+  On Windows:
+  
+  - Open Settings.
+  - Select Bluetooth & devices.
+  - Turn Bluetooth on (if it isn't already).
+  - Click Add device.
+  - Select Bluetooth.
+  - Choose **Tandy Deluxe Joystick** from the list.
+  - Complete the pairing process.
+  
+  Once paired, Windows should recognize it as a Bluetooth game controller.
+
 - ### Battery Charging
 
 ## Wish List
