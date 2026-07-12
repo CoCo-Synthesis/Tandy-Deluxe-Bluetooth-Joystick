@@ -14,30 +14,30 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 - ### Removing the Joystick Cable
   So you want a bluetooth joystick?  That means no wires, so you need to remove that big ugly cable that connects the joystick to your computer.
   - Unscrew the bottom from the top of the joystick case to reveal the cable connection into the joystick.
-    ![Before Cable Removal](Joystick%20Cable%20to%20Remove.jpg)
+    ![Before Cable Removal](Supporting%20Images/Joystick%20Cable%20to%20Remove.jpg)
   - You will need to unsolder all the wires that run directly from the cable to the various hardware contacts on the joystick, then remove the cable.  You can keep it for later if you ever decide to go back to a wired joystick.  (I saved mine for a future project where I am converting a single button Deluxe Joystick to a two button Deluxe Joystick.)
   
     The following reference image is showing the cable connections for an IBM PCjr Joystick.  A Tandy Deluxe Joystick will have the cable wired to slightly different locations.  But you still want to disconnect those locations so you can remove the cable.
-    ![Connection Points to unsolder](PCjr%20Wire%20Removal.jpg)
+    ![Connection Points to unsolder](Supporting%20Images/PCjr%20Wire%20Removal.jpg)
 
     If you are modifying an IBM PCjr Joystick, be sure to remove **both** red wire connections from the potentiometer lead in the diagram above, not just the wire running from the input cable. The section that covers wiring the ESP32 will explain how to connect the wiring to the ESP32.
     
 - ### Installing the USB Port
   - In order to install a USB Power Port that will be used to recharge the battery on the wireless joystick, we will be modifying the existing cutout on the joystick case that was used for the input cable. 
-  ![Existing Joystick Cable Opening](Existing%20Cable%20Opening.jpg)
+  ![Existing Joystick Cable Opening](Supporting%20Images/Existing%20Cable%20Opening.jpg)
   - Using a rectangular hand file, add a rectangular notch to the existing cable cutout.  The notch should be horizontally centered on the existing cutout, and should increase the height of the existing cutout so that the cutout is 12mm in total, and the extension notch should be 4 mm in width.
-  ![Cable Opening Modified for USB Port](USB%20Cutout%20Dimensions.png)
+  ![Cable Opening Modified for USB Port](Supporting%20Images/USB%20Cutout%20Dimensions.png)
   - Trim off one of the locking fingers on the USB Power Port Connector as shown.
-  ![Modified USB Power Port Connector](USB%20Power%20Port%20Connector%20clipped.jpg)
+  ![Modified USB Power Port Connector](Supporting%20Images/USB%20Power%20Port%20Connector%20clipped.jpg)
   - The USB Power Port Connector should now fit snuggly into the modified port hole you created.  The side of the connector that no longer has the locking finger should be on the open end of the hole, while the side with the locking finger helps keep the port snug against the rectangular portion of the port hole.
-  ![USB Power Port Installed](USB%20Port%20Installed.jpg)
+  ![USB Power Port Installed](Supporting%20Images/USB%20Port%20Installed.jpg)
 - ### Wiring the Joystick, USB Port and Battery to the ESP32
   Below is the wiring diagram that shows you how the wiring of all the components connect to each other and the ESP32 Firebeetle 2.0.  (Your wire colors may vary.)
-  ![Wiring Diagram](Wiring%20Diagram%20sideways%20-%20with%20connections%20drawn.png)
+  ![Wiring Diagram](Supporting%20Images/Wiring%20Diagram%20sideways%20-%20with%20connections%20drawn.png)
 - ### Securing the ESP32
-  ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
+  ![Before and After Bluetooth Conversion](Supporting%20Images/TDJ%20Before%20vs%20After.jpg)
 - ### Installing the Battery
-  ![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
+  ![Before and After Bluetooth Conversion](Supporting%20Images/TDJ%20Before%20vs%20After.jpg)
 
 ## Using Your new Joystick
 - ### Bluetooth Pairing
