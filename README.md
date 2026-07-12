@@ -1,6 +1,6 @@
 # Tandy-Deluxe-Bluetooth-Joystick
 Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth Game Controller
-![Before and After Bluetooth Conversion](TDJ%20Before%20vs%20After.jpg)
+![Before and After Bluetooth Conversion](Supporting%20Images/TDJ%20Before%20vs%20After.jpg)
 
 ## Parts Needed
 - Tandy Deluxe Joystick or [IBM PCjr Joystick](https://www.ebay.com/itm/326563388981)
