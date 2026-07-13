@@ -9,15 +9,16 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 - [18500 Rechargeable Lithium Battery](https://ebay.io/m/TFQPhz)
 - [Double Sided Tape](https://www.amazon.com/dp/B0B2P69ZB3)
 
-## Configuring the ESP32 
+## Configuring the FireBeetle 2 ESP32-C6 
   Installing ESP32_BLE_Gamepad_PCB.ino onto a FireBeetle 2 ESP32-C6
+  
   What You'll Need:
   - FireBeetle 2 ESP32-C6
   - USB-C data cable (not a charge-only cable)
   - Windows PC
   
   ### Step 1 – Install Arduino IDE
-  - Download the latest Arduino IDE 2.x from the Arduino website.
+  - Download the latest Arduino IDE 2.x from the [Arduino website](https://www.arduino.cc/en/software/).
   - Install it using the default options.
   - After installation, launch Arduino IDE.
   
@@ -29,7 +30,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
     
     - Locate:
     
-      Additional Boards Manager URLs
+      **Additional Boards Manager URLs**
     
     - Add:
     
@@ -40,13 +41,13 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   ### Step 3 – Install the ESP32 Package
   - Select:
   
-    Tools → Board → Boards Manager
+    **Tools → Board → Boards Manager**
   - Search for:
   
-    ESP32
+    **ESP32**
   - Install:
   
-    ESP32 by Espressif Systems
+    **ESP32 by Espressif Systems**
 
     This download is fairly large and may take several minutes.
   
@@ -56,13 +57,13 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   - Select:
   
-    Sketch → Include Library → Manage Libraries
+    **Sketch → Include Library → Manage Libraries**
   - Search for:
   
-    BleGamepad
+    **BleGamepad**
   - Install:
   
-    ESP32 BLE Gamepad by lemmingDev
+    **ESP32 BLE Gamepad by lemmingDev**
   
     Wait for the installation to complete.
   
@@ -76,15 +77,15 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   - Select:
   
-    Tools → Board
+    **Tools → Board**
   
   - Choose:
   
-    DFRobot FireBeetle 2 ESP32-C6
+    **DFRobot FireBeetle 2 ESP32-C6**
   
   If your version of the ESP32 package does not list that exact board, select:
   
-  ESP32C6 Dev Module
+  **ESP32C6 Dev Module**
   
   Both should work correctly.
   
@@ -92,13 +93,13 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   - Select:
   
-    Tools → Port
+    **Tools → Port**
   
   - Choose the COM port assigned to the FireBeetle.
   
     - Example:
   
-      COM6
+      **COM6**
   
     - If no COM port appears:
   
@@ -122,11 +123,11 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   - Select:
   
-    File → Open
+    **File → Open**
   
   - Open:
   
-    ESP32_BLE_Gamepad_PCB.ino
+    **[ESP32_BLE_Gamepad_PCB.ino](ESP32_BLE_Gamepad_PCB.ino)**
   
     Arduino will automatically open the sketch.
   
@@ -140,7 +141,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   - If you receive an error such as:
   
-      BleGamepad.h: No such file or directory
+      **BleGamepad.h: No such file or directory**
   
     the BleGamepad library was not installed correctly.
   
@@ -157,7 +158,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   - When complete, you'll see:
   
-    Done uploading.
+    **Done uploading.**
   
     The program begins running immediately.
   
@@ -215,6 +216,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   Once paired, Windows should recognize it as a Bluetooth game controller.
 
 - ### Battery Charging
+  Use the USB C port on the Joystick to keep the battery charged when not in use.  There is logic on the board to not constantly charge at 100% to improve the battery life. When the battery is charging you should see a red LED glow from inside the joystick when you look at the X axis Free tab on the bottom of the joystick.
 
 ## Wish List
 Here are some opportunities to improve this project
