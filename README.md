@@ -39,10 +39,13 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   ### Step 3 – Install the ESP32 Package
   - Select:
+  
     Tools → Board → Boards Manager
   - Search for:
+  
     ESP32
   - Install:
+  
     ESP32 by Espressif Systems
 
     This download is fairly large and may take several minutes.
@@ -51,35 +54,33 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   This sketch requires the BleGamepad library.
   
-  Select:
+  - Select:
   
-  Sketch → Include Library → Manage Libraries
+    Sketch → Include Library → Manage Libraries
+  - Search for:
   
-  Search for:
+    BleGamepad
+  - Install:
   
-  BleGamepad
+    ESP32 BLE Gamepad by lemmingDev
   
-  Install:
-  
-  ESP32 BLE Gamepad by lemmingDev
-  
-  Wait for the installation to complete.
+    Wait for the installation to complete.
   
   ### Step 5 – Connect the FireBeetle
   
-  Connect the FireBeetle to your computer using the USB-C cable.
+  - Connect the FireBeetle to your computer using the USB-C cable.
   
-  Wait a few seconds for Windows to recognize the board.
+  - Wait a few seconds for Windows to recognize the board.
   
   ### Step 6 – Select the Board
   
-  Select:
+  - Select:
   
-  Tools → Board
+    Tools → Board
   
-  Choose:
+  - Choose:
   
-  DFRobot FireBeetle 2 ESP32-C6
+    DFRobot FireBeetle 2 ESP32-C6
   
   If your version of the ESP32 package does not list that exact board, select:
   
@@ -89,81 +90,82 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   
   ### Step 7 – Select the COM Port
   
-  Select:
+  - Select:
   
-  Tools → Port
+    Tools → Port
   
-  Choose the COM port assigned to the FireBeetle.
+  - Choose the COM port assigned to the FireBeetle.
   
-  Example:
+    - Example:
   
-  COM6
+      COM6
   
-  If no COM port appears:
+    - If no COM port appears:
   
-  Verify you are using a USB data cable.
-  Disconnect and reconnect the board.
-  Restart Arduino IDE.
+      Verify you are using a USB data cable.
+      Disconnect and reconnect the board.
+      Restart Arduino IDE.
   ### Step 8 – Verify Board Settings
   
-  The defaults are generally fine, but verify these settings:
-  
-  Setting	Value
-  USB CDC On Boot	Enabled
-  Flash Size	4MB
-  Upload Speed	921600 (or Default)
-  Port	Your COM Port
-  
-  Everything else can remain at its default value.
+  - The defaults are generally fine, but verify these settings:
+
+    | **Setting** | **Value** |
+    |:---|:---|
+    | **USB CDC On Boot** | Enabled |
+    | **Flash Size** | 4MB |
+    | **Upload Speed** | 921600 (or Default) |
+    | **Port** | _Your COM Port_ |
+
+    Everything else can remain at its default value.
   
   ### Step 9 – Open the Sketch
   
-  Select:
+  - Select:
   
-  File → Open
+    File → Open
   
-  Open:
+  - Open:
   
-  ESP32_BLE_Gamepad_PCB.ino
+    ESP32_BLE_Gamepad_PCB.ino
   
-  Arduino will automatically open the sketch.
+    Arduino will automatically open the sketch.
   
   ### Step 10 – Compile the Sketch
   
-  Click the Verify button (✓).
+  - Click the Verify button (✓).
   
-  The IDE will compile the project.
+  - The IDE will compile the project.
   
-  If everything is installed correctly, compilation should complete without errors.
+  - If everything is installed correctly, compilation should complete without errors.
   
-  If you receive an error such as:
+  - If you receive an error such as:
   
-  BleGamepad.h: No such file or directory
+      BleGamepad.h: No such file or directory
   
-  the BleGamepad library was not installed correctly.
+    the BleGamepad library was not installed correctly.
   
   ### Step 11 – Upload the Sketch
   
-  Click the Upload button (→).
+  - Click the Upload button (→).
   
-  Arduino will:
+  - Arduino will:
   
-  Compile the sketch
-  Connect to the FireBeetle
-  Upload the firmware
-  Restart the board
+    - Compile the sketch
+    - Connect to the FireBeetle
+    - Upload the firmware
+    - Restart the board
   
-  When complete, you'll see:
+  - When complete, you'll see:
   
-  Done uploading.
+    Done uploading.
   
-  The program begins running immediately.
+    The program begins running immediately.
   
   ### Step 12 – Verify Operation
   
-  Once the sketch is running, the FireBeetle advertises itself over Bluetooth as:
+  - Once the sketch is running, the FireBeetle advertises itself over Bluetooth as:
   
-  **Tandy Deluxe Joystick**
+    **Tandy Deluxe Joystick**
 
 
 
