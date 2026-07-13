@@ -216,7 +216,10 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   Once paired, Windows should recognize it as a Bluetooth game controller.
 
 - ### Battery Charging
-  Use the USB C port on the Joystick to keep the battery charged when not in use.  There is logic on the board to not constantly charge at 100% to improve the battery life. When the battery is charging you should see a red LED glow from inside the joystick when you look at the X axis Free tab on the bottom of the joystick.
+  Use the USB C port on the Joystick to keep the battery charged when not in use. When the battery is charging you should be able to see a red LED glow from inside the joystick when you look into the Y axis adjustment wheel. 
+  
+  If the indicator does not immediately light up, it could simply mean that the battery has a sufficient charge at the moment.
+  ![Charging Indicator](Supporting%20Images/Charging%20Indicator.jpg)
 
 ## Wish List
 Here are some opportunities to improve this project
