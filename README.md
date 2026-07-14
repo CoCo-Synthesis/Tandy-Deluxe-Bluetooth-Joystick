@@ -233,6 +233,9 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 
 ## Wish List
 Here are some opportunities to improve this project
-- ### Charging LED Indicator - An LED indicator that is visible on the surface of the joystick, instead of inside the joystick.
-- ### ESP32 Reset button - A way to press the reset button on the ESP32 without having to open the case.
-- ### Sketch Loading using the USB Port - Install a USB port that can handle both power and data so that it can be used to update the ESP without opening the joystick case.
+- ### Charging LED Indicator - 
+  An LED indicator that is visible on the surface of the joystick, instead of inside the joystick.
+- ### ESP32 Reset button - 
+  A way to press the reset button on the ESP32 without having to open the case.
+- ### Sketch Loading using the USB Port - 
+  Install a USB port that can handle both power and data so that it can be used to update the ESP without opening the joystick case.
