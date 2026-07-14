@@ -177,10 +177,11 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
     ![Before Cable Removal](Supporting%20Images/Joystick%20Cable%20to%20Remove.jpg)
   - You will need to unsolder all the wires that run directly from the cable to the various hardware contacts on the joystick, then remove the cable.  You can keep it for later if you ever decide to go back to a wired joystick.  (I saved mine for a future project where I am converting a single button Deluxe Joystick to a two button Deluxe Joystick.)
   
-    The following reference image is showing the cable connections for an IBM PCjr Joystick.  A Tandy Deluxe Joystick will have the cable wired to slightly different locations.  But you still want to disconnect those locations so you can remove the cable.
+    The following reference image is showing the cable connections on an IBM PCjr Joystick.  A Tandy Deluxe Joystick will have the cable wired to slightly different locations.  But you still want to disconnect those locations so you can remove the cable.
+    
     ![Connection Points to unsolder](Supporting%20Images/PCjr%20Wire%20Removal.jpg)
 
-    If you are modifying an IBM PCjr Joystick, be sure to remove **both** red wire connections from the potentiometer lead in the diagram above, not just the wire running from the input cable. The section that covers wiring the ESP32 will explain how to connect the wiring to the ESP32.
+    If you are modifying an IBM PCjr Joystick, be sure to remove **both** red wire connections from the potentiometer lead in the diagram above, not just the wire running from the input cable. The section that covers wiring the ESP32 will explain how to reconnect the wiring to the ESP32.
     
 - ### Installing the USB Port
   - In order to install a USB Power Port that will be used to recharge the battery on the wireless joystick, we will be modifying the existing cutout on the joystick case that was used for the input cable. 
