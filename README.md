@@ -10,7 +10,7 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 - [Double Sided Tape](https://www.amazon.com/dp/B0B2P69ZB3)
 
 ## Configuring the FireBeetle 2 ESP32-C6 
-  Installing ESP32_BLE_Gamepad_PCB.ino onto a FireBeetle 2 ESP32-C6
+  Installing [ESP32_BLE_Gamepad_PCB.ino](ESP32_BLE_Gamepad_PCB.ino) onto a FireBeetle 2 ESP32-C6
   
   What You'll Need:
   - FireBeetle 2 ESP32-C6
@@ -207,6 +207,10 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
   ![Before and After Bluetooth Conversion](Supporting%20Images/ESP%20Board%20Placement.jpg)
 - ### Installing the Battery
   Secure the 18500 Battery to the location indicated in the image below.  I used a piece of double sided tape to secure the battery to the corner of the case.  You want it as far into the corner as possible.  I also used some transparent tape to secure the battery wires  to the case so that they don't interfere with the Joystick internals.
+
+  There are different ways to secure the wiring to the battery.  You can find 18500s that have leads, some that already have wires that terminate to a plug that may fit the ESP, and some that are flat on both the + and - terminal tops. One option is to solder the wiring to small electroconductive magnets that can stick to the flat sides of the battery.  You can also solder directly to the battery, but that can be tricky unless you have a battery that has leads for the terminals. Whatever option you go with, just be mindful not to mix your positive and negative when you connect it to the ESP, as that can quickly heat things up... with negative consequences.
+
+  In the photo below, I soldered the wire directly to the + terminal button, but used the magnet method for the negative terminal top.  The magnet method works best on a flat top, not so well on a button top.
   
   ![Before and After Bluetooth Conversion](Supporting%20Images/18500%20Battery%20Placement.jpg)
 
