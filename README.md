@@ -187,16 +187,16 @@ Convert your Tandy Deluxe or IBM PC Jr. Joystick to work as a Wireless Bluetooth
 - ### Installing the USB Port
   - In order to install a USB Power Port that will be used to recharge the battery on the wireless joystick, we will be modifying the existing cutout on the joystick case that was used for the input cable. 
   
-  ![Existing Joystick Cable Opening](Supporting%20Images/Existing%20Cable%20Opening.jpg)
+    ![Existing Joystick Cable Opening](Supporting%20Images/Existing%20Cable%20Opening.jpg)
   - Using a rectangular hand file, add a rectangular notch to the existing cable cutout.  The notch should be horizontally centered on the existing cutout, and should increase the height of the existing cutout so that the cutout is 12mm in total, and the extension notch should be 4 mm in width.
   
-  ![Cable Opening Modified for USB Port](Supporting%20Images/USB%20Cutout%20Dimensions.png)
+    ![Cable Opening Modified for USB Port](Supporting%20Images/USB%20Cutout%20Dimensions.png)
   - Trim off one of the locking fingers on the USB Power Port Connector as shown.
   
-  ![Modified USB Power Port Connector](Supporting%20Images/USB%20Power%20Port%20Connector%20clipped.jpg)
+    ![Modified USB Power Port Connector](Supporting%20Images/USB%20Power%20Port%20Connector%20clipped.jpg)
   - The USB Power Port Connector should now fit snuggly into the modified port hole you created.  The side of the connector that no longer has the locking finger should be on the open end of the hole, while the side with the locking finger helps keep the port snug against the rectangular portion of the port hole.
   
-  ![USB Power Port Installed](Supporting%20Images/USB%20Port%20Installed.jpg)
+    ![USB Power Port Installed](Supporting%20Images/USB%20Port%20Installed.jpg)
 - ### Wiring the Joystick, USB Port and Battery to the ESP32
   Below is the wiring diagram that shows you how the wiring of all the components connect to each other and the ESP32 Firebeetle 2.0.  (Your wire colors may vary.)
   
