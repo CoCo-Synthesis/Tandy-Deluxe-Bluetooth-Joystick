@@ -171,8 +171,8 @@ void loop() {
     leftVryJoystickLecture = analogRead(LEFT_VRY_JOYSTICK);
 
     // Compute joystick values
-    leftVrxJoystickValue = map(leftVrxJoystickLecture, 0, 3380, 0, 32767);
-    leftVryJoystickValue = map(leftVryJoystickLecture, 0, 3380, 0, 32767);
+    leftVrxJoystickValue = map(leftVrxJoystickLecture, 0, 3300, 0, 32767);
+    leftVryJoystickValue = map(leftVryJoystickLecture, 0, 3300, 0, 32767);
     rightVrxJoystickValue = 0;
     rightVryJoystickValue = 0;
 
