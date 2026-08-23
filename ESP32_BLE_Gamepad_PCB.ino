@@ -19,7 +19,7 @@
 
 //ABXY BUTTONS
 #define X_BUTTON 4         // A
-#define CIRCLE_BUTTON 5                                                                                             // B
+#define CIRCLE_BUTTON 5   // B
 #define TRIANGLE_BUTTON 0  // Y
 #define SQUARE_BUTTON 0     // X
 
@@ -106,7 +106,7 @@ BleGamepadConfiguration bleGamepadConfig;
 void setup() {
   // put your setup code here, to run once:
   delay(1000);
-  Serial.begin(115200);
+  //Serial.begin(115200);
 
   // Initialize power management
   initializePowerManagement();
@@ -152,7 +152,7 @@ void loop() {
   // After 5 minutes of inactivity, reduce CPU speed to 40 MHz (no sleep)
   if (inactivity > LOW_POWER_TIMEOUT_MS && !lowPowerMode) {
     enterLowPowerMode();
-    Serial.println("Entered low power mode (CPU freq reduced to 40 MHz).");
+    //Serial.println("Entered low power mode (CPU freq reduced to 40 MHz).");
   }
 
   // Only run controller logic if BLE is connected
@@ -195,14 +195,14 @@ void loop() {
     if (activityDetected) {
       if (lowPowerMode) {
         exitLowPowerMode();
-        Serial.println("Exited low power mode (CPU freq restored to 80 MHz).");
+        //Serial.println("Exited low power mode (CPU freq restored to 80 MHz).");
       }
       lastActivityTime = millis();
-      Serial.print("Activity detected. Joystick movement: ");
-      Serial.print("Lx: "); Serial.print(deltaLeftVrx);
-      Serial.print(" Ly: "); Serial.print(deltaLeftVry);
-      Serial.print(" Rx: "); Serial.print(deltaRightVrx);
-      Serial.print(" Ry: "); Serial.println(deltaRightVry);
+     //Serial.print("Activity detected. Joystick movement: ");
+     //Serial.print("Lx: "); Serial.print(deltaLeftVrx);
+     //Serial.print(" Ly: "); Serial.print(deltaLeftVry);
+     //Serial.print(" Rx: "); Serial.print(deltaRightVrx);
+     //Serial.print(" Ry: "); Serial.println(deltaRightVry);
     }
 
     // Update previous joystick values
@@ -292,22 +292,22 @@ void initializePowerManagement() {
     .light_sleep_enable = true
   };
   esp_pm_configure(&pm_config);
-  Serial.println("Power management configured");
+  //Serial.println("Power management configured");
   #else
   // Fallback: just set initial CPU frequency
   setCpuFrequencyMhz(160);
-  Serial.println("Basic power management (CPU frequency only)");
+  //Serial.println("Basic power management (CPU frequency only)");
   #endif
 }
 
 void enterLowPowerMode() {
-  Serial.println("Entering low power mode...");
+  //Serial.println("Entering low power mode...");
   lowPowerMode = true;
   setCpuFrequencyMhz(80); // Lower to 80 MHz for low power mode (do not use 40 MHz)
 }
 
 void exitLowPowerMode() {
-  Serial.println("Exiting low power mode...");
+  //Serial.println("Exiting low power mode...");
   lowPowerMode = false;
   setCpuFrequencyMhz(80); // Restore to 80 MHz for normal operation
 }
@@ -346,13 +346,13 @@ void updateBatteryLevel() {
   // Ensure percentage is within valid range
   batteryPercentage = constrain(batteryPercentage, 0, 100);
   
-  Serial.print("Battery voltage: ");
-  Serial.print(batteryVoltage);
-  Serial.print("V, Percentage: ");
-  Serial.print(batteryPercentage);
-  Serial.println("%");
-  Serial.print("inactivity: ");
-  Serial.print(inactivity);
-  Serial.print(" ms, lowPowerMode: ");
-  Serial.println(lowPowerMode);
+  //Serial.print("Battery voltage: ");
+  //Serial.print(batteryVoltage);
+  //Serial.print("V, Percentage: ");
+  //Serial.print(batteryPercentage);
+  //Serial.println("%");
+  //Serial.print("inactivity: ");
+  //Serial.print(inactivity);
+  //Serial.print(" ms, lowPowerMode: ");
+  //Serial.println(lowPowerMode);
 }
