@@ -30,6 +30,16 @@ extern "C" int check(){
   Axis bad={0,1,100};CHECK(!bad.valid());
   Axis d={0,2100,2800};CHECK(d.mapRaw(1400,true)==8192);
   CHECK(centered(16383,1)==16384&&centered(0,10)==0&&centered(32767,10)==32767);
+  // On the PCjr a slow approach could leave the old filter one count
+  // short, then the 3% dead-zone rescale produced 1 and 32765 in Windows.
+  for(int dead=0;dead<=10;dead++){
+    for(int distance=0;distance<=385;distance++){
+      CHECK(centered(smooth(0,distance),dead)==0);
+      CHECK(centered(smooth(32767,32767-distance),dead)==32767);
+    }
+  }
+  CHECK(smooth(16384,16383)==16384&&smooth(16384,16385)==16384);
+  CHECK(smooth(15300,15000)==15100&&smooth(14000,15000)==14000);
   CHECK(period(59999,0)==10&&period(60000,0)==40);
   CHECK(timedOut(300000,0)&&!timedOut(299999,0)&&timedOut(299990,0xfffffff6));
   CHECK(!unlock(Shipping,1,9000)&&!unlock(Shipping,3,4999)&&unlock(Shipping,3,5000));
@@ -44,6 +54,15 @@ extern "C" int check(){
   CHECK(classify(244,3297,1376)==Unknown&&classify(173,3296,1002)==Unknown);
   CHECK(classify(235,3297,1381)==Unknown&&classify(160,3297,1001)==Unknown);
   CHECK(classify(221,3297,1391)==Unknown&&classify(150,3297,1008)==Unknown);
+  // PCjr bench. A floating X can look like a three-terminal pot on the
+  // first pass. Never commit a mixed pair or carry it into the next streak.
+  Detector bench;
+  CHECK(bench.observe(classify(1388,3296,1341),classify(0,2049,1))==Unknown);
+  CHECK(bench.observe(classify(465,3296,1221),classify(0,2049,0))==Unknown);
+  CHECK(bench.observe(classify(411,3296,1295),classify(1,2049,1))==Unknown);
+  CHECK(bench.observe(classify(1,2274,1),classify(1,2041,1))==Unknown);
+  CHECK(bench.observe(classify(1,2272,0),classify(1,2049,1))==Unknown);
+  CHECK(bench.observe(classify(1,2278,5),classify(1,2049,1))==Junior);
   CHECK(classify(0,2100,16)==Junior&&classify(1600,2300,1590)==Tandy);
   CHECK(classify(0,4095,0)==Unknown&&classify(0,0,0)==Unknown);
   CHECK(classify(700,2100,1300)==Unknown&&classify(100,2000,100)==Unknown);

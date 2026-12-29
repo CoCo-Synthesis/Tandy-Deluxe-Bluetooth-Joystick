@@ -1,4 +1,4 @@
-# Tandy Deluxe Wireless Joystick Mod v2.0.0-alpha.3
+# Tandy Deluxe Wireless Joystick Mod v2.0.0-alpha.4
 
 One FireBeetle 2 ESP32-C6 (DFR1075) firmware for the Tandy Deluxe three-terminal conversion and stock IBM PCjr two-terminal pots. This branch keeps the original sketch and its wiring photos in the parent directory. Use the v2 sketch for the PCjr harness below. The stock Tandy guide's rewiring steps do not apply to this harness.
 
@@ -42,6 +42,8 @@ python v2/tests/bench.py PORT --hid --seconds 30
 ```
 
 Replace PORT with the verified USB port. Close other serial monitors first. The `--ble` option requires Bleak and pairs the board with the host. It targets only the address obtained from the USB board and checks authentication against serial status.
+
+The PCjr bench check warns when an axis repeatedly stays above 80 counts after a high pull-up reading, or reaches 3250 during a sweep. This threshold is based on a bare DFR1075 reading near 3297 and is a diagnostic hint. It never changes the firmware's mapping. If one axis jumps from center to that value, check that lead and its pot wiper with power disconnected before saving calibration. If both axes fail, check the shared red return too.
 
 After pairing, use `--hid` on Windows with the Python hidapi package. It matches the USB radio address in the Windows device tree, then reads normal gamepad reports during a sweep. It reports the X/Y range, distinct values and button masks (0 released, 1 main, 2 second, 3 both). Leave diagnostics first. Pending wiring produces neutral reports. Compare a slow sweep and a stationary capture separately.
 

@@ -41,6 +41,13 @@ inline Config defaults(bool jr) {
   Axis a=jr?Axis{0,2155,2824}:Axis{0,1650,3300};
   return {0x54444a02,a,a,uint8_t(jr),1};
 }
+inline int smooth(int v,int old){
+  int delta=v-old;
+  // Pass calibrated stops through exactly. Rounding a one-count
+  // difference back to old would otherwise prevent convergence.
+  if(v==0 || v==32767 || delta>384 || delta < -384 || (delta>=-1 && delta<=1))return v;
+  return (old*2+v+1)/3;
+}
 inline int centered(int v,int percent) {
   int d=16384*percent/100;
   if(v<16384-d) return v*16384/(16384-d);

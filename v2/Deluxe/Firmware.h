@@ -18,7 +18,7 @@
 // Override the Arduino core's early confirmation of an OTA trial.
 extern "C" bool verifyRollbackLater(){return true;}
 using namespace tdj;
-constexpr char VERSION[]="2.0.0-alpha.3";
+constexpr char VERSION[]="2.0.0-alpha.4";
 constexpr char FAMILY[]="CoCoSynthesis-TDJ-C6-OTA-v2";
 constexpr int FIRE=4,SECOND=5;
 Preferences nv;
@@ -175,7 +175,6 @@ void beginJoystick(){
   fy=anchorY=cfg.y.mapRaw(sampleAxis(3),cfg.pcjr);
   lastActive=started=millis();
 }
-int smooth(int v,int old){return abs(v-old)>384?v:(old*2+v+1)/3;}
 const char *profile(){return profileName(!known?Unknown:cfg.pcjr?Junior:Tandy);}
 void printStatus(){
   int mv=batteryMV();

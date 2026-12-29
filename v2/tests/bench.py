@@ -43,12 +43,36 @@ def status(port):
 def diagnostic(port, seconds, preview):
     port.write(b"j" if preview else b"d")
     probes = samples = 0
+    floating = [0, 0]
+    warned = set()
+    pcjr = False
     try:
         for line in receive(port, seconds):
             if line.startswith(("off/up/off ", "probe=", "ms=")):
-                print(line)
+                print(line, flush=True)
                 probes += line.startswith("off/up/off ")
                 samples += line.startswith("ms=")
+            if line.startswith("off/up/off "):
+                for axis, off, up, again in re.findall(r"([XY])=(\d+)/(\d+)/(\d+)", line):
+                    # A disconnected input on our DFR1075 charged to ~3297 and
+                    # stayed high after removing the pull. A PCjr pot drains it.
+                    if int(up) >= 3250 and int(again) > 80:
+                        floating["XY".index(axis)] += 1
+            if line.startswith("probe="):
+                pcjr = "pull=up" in line and ("PCjr" in line or preview)
+            if pcjr:
+                peak = re.search(r"range=\d+\.\.(\d+),\d+\.\.(\d+)", line)
+                for i, label in enumerate(("X (black, GPIO2)", "Y (white, GPIO3)")):
+                    if i in warned:
+                        continue
+                    if floating[i] >= 2:
+                        issue = "possible open circuit during probe"
+                    elif peak and int(peak[i + 1]) >= 3250:
+                        issue = "near the open-input reading during travel"
+                    else:
+                        continue
+                    print(f"Check {label}: {issue}. Verify wiring before calibration.", flush=True)
+                    warned.add(i)
     finally:
         port.write(b"q")
     if probes != 3 or not samples:
