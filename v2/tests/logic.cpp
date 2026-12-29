@@ -1,0 +1,47 @@
+#include "../Deluxe/Controls.h"
+using namespace tdj;
+#define CHECK(c) do{if(!(c))return __LINE__;}while(0)
+extern "C" int check(){
+  for(int j=0;j<2;++j){
+    Config c=defaults(j);CHECK(c.valid());
+    for(int r=0;r<2;r++){
+      Axis a=c.x;if(r){int t=a.low;a.low=a.high;a.high=t;}
+      CHECK(a.valid()&&a.mapRaw(a.mid,j)==16384);
+      CHECK(a.mapRaw(a.low,j)==0&&a.mapRaw(a.high,j)==32767);
+      int prev=-1;
+      for(int i=0;i<=4095;i++){int y=a.mapRaw(r?4095-i:i,j);CHECK(y>=prev&&y<=32767);prev=y;}
+    }
+  }
+  Axis bad={0,1,100};CHECK(!bad.valid());
+  Axis d={0,2100,2800};CHECK(d.mapRaw(1400,true)==8192);
+  CHECK(centered(16383,1)==16384&&centered(0,10)==0&&centered(32767,10)==32767);
+  CHECK(period(59999,0)==10&&period(60000,0)==40);
+  CHECK(timedOut(300000,0)&&!timedOut(299999,0)&&timedOut(299990,0xfffffff6));
+  CHECK(!unlock(Shipping,1,9000)&&!unlock(Shipping,3,4999)&&unlock(Shipping,3,5000));
+  CHECK(!unlock(Off,1,9999)&&unlock(Off,3,5000));
+  CHECK(classify(0,2100,16)==Junior&&classify(1600,2300,1590)==Tandy);
+  CHECK(classify(0,4095,0)==Unknown&&classify(0,0,0)==Unknown);
+  CHECK(classify(700,2100,1300)==Unknown&&classify(100,2000,100)==Unknown);
+  Detector dtr;
+  Wiring profiles[]={Tandy,Junior};for(Wiring w:profiles){
+    CHECK(dtr.observe(w,w)==Unknown&&dtr.observe(w,w)==Unknown);
+    CHECK(dtr.observe(Tandy,Junior)==Unknown);
+    CHECK(dtr.observe(w,w)==Unknown&&dtr.observe(w,w)==Unknown&&dtr.observe(w,w)==w);
+  }
+  for(int y=0;y<=32767;y+=4096){
+    Chord g;
+    CHECK(g.poll(3,y,true,0)==None&&g.poll(3,y,true,4999)==None);
+    CHECK(g.poll(3,y,true,5000)==(y<6000?Service:y>26767?Pack:None));
+    CHECK(g.poll(3,y,true,15000)==None);
+  }
+  Chord g;
+  CHECK(g.poll(3,0,true,0)==None&&g.poll(3,32000,true,4999)==None);
+  CHECK(g.poll(3,32000,true,5000)==None&&g.poll(1,32000,true,10000)==None);
+  CHECK(g.poll(3,16384,false,0xfffffff0)==None&&g.poll(3,16384,false,4984)==Service);
+  CHECK(g.poll(3,32000,true,11000)==None&&g.poll(3,32000,true,17000)==None);
+  CHECK(g.poll(0,0,true,18000)==None&&g.poll(3,32000,true,20000)==None&&g.poll(3,32000,true,25000)==Pack);
+  return 0;
+}
+#ifndef __wasm__
+int main(){return check();}
+#endif
