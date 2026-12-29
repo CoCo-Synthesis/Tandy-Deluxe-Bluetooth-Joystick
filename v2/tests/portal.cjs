@@ -2,7 +2,7 @@
 const fs=require('node:fs'), vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../Deluxe/Portal.h','utf8');
 const elements={};
-for(const [,id] of html.matchAll(/ id=(w+)/g))elements[id]={value:'1'};
+for(const [,id] of html.matchAll(/ id=(\w+)/g))elements[id]={value:'1'};
 let readings=[[0,0],[2000,2100],[3000,3100]],last;
 const context={document:{getElementById:id=>elements[id]},URLSearchParams,FormData,
  confirm:()=>true,setInterval:()=>{},fetch:async(url,args)=>{
