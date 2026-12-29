@@ -20,13 +20,25 @@ async function test(){
  await elements.save.onclick();
  assert.equal(last.url,'/key/save');
  assert.equal(last.args.body.toString(),'0=0&1=2000&2=3000&3=0&4=2100&5=3100&6=1');
- elements.image.files=[{name:'wrong.bin',size:1966081}];elements.upload.onclick();
- assert.equal(last.url,'/key/save');
  // Saving initiates a reboot. Simulate the next portal session.
+ vm.runInNewContext(code,{...context});
+ await new Promise(r=>setImmediate(r));
+ for(const file of [{name:'wrong.bin',size:1966081},{name:'wrong.txt',size:32}]){
+   elements.image.files=[file];elements.upload.onclick();
+   assert.equal(last.url,'/key/raw');
+   assert.match(elements.msg.textContent,/compatible application/);
+ }
+ const image=new File([Uint8Array.of(0xe9,0,0)],'Deluxe.ino.bin');
+ elements.image.files=[image];elements.upload.onclick();
+ await new Promise(r=>setImmediate(r));
+ assert.equal(last.url,'/key/flash');
+ assert.equal(last.args.method,'POST');
+ assert.equal(last.args.body.get('image').name,image.name);
+ assert.equal(last.args.body.get('image').size,image.size);
  vm.runInNewContext(code,{...context});
  await new Promise(r=>setImmediate(r));
  await elements.detect.onclick();await new Promise(r=>setImmediate(r));
  assert.equal(last.url,'/key/detect');
- console.log('Portal preview, sample order, save payload and oversized file guard passed');
+ console.log('Portal preview, sample order, save, upload guards, multipart payload and detection passed');
 }
 test().catch(e=>{console.error(e);process.exitCode=1});

@@ -3,6 +3,13 @@
 namespace tdj {
 enum Lock : uint8_t { Ready, Off, Shipping };
 enum Action { None, Pack, Service };
+inline int percent(int mv){
+  constexpr int m[]={3200,3500,3700,4000,4200},v[]={1,10,50,75,100};
+  if(mv<3200)return 0;
+  for(int i=1;i<5;i++)if(mv<=m[i])
+    return v[i-1]+(mv-m[i-1])*(v[i]-v[i-1])/(m[i]-m[i-1]);
+  return 100;
+}
 struct Axis {
   int low, mid, high; // physical left/up, center, right/down, in raw ADC counts
   bool valid() const {

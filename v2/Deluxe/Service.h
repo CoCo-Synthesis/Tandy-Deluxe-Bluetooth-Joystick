@@ -73,7 +73,8 @@ void install(){
 }
 void startPortal(){
   String pass=getKey();
-  char ssid[32]; snprintf(ssid,sizeof(ssid),"CoCo-Joystick-%06lX",(unsigned long)(ESP.getEfuseMac()&0xffffff));
+  // The Arduino MAC value stores the vendor prefix in the low three bytes.
+  char ssid[32]; snprintf(ssid,sizeof(ssid),"CoCo-Joystick-%06lX",(unsigned long)((ESP.getEfuseMac()>>24)&0xffffff));
   if(pass.isEmpty()||!WiFi.softAP(ssid,pass.c_str(),1,0,1)){delay(500);ESP.restart();}
   token="/"+randomKey()+"/";
   web.on("/",HTTP_GET,[](){

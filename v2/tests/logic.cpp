@@ -1,7 +1,22 @@
 #include "../Deluxe/Controls.h"
+#include "../Deluxe/Diagnostics.h"
 using namespace tdj;
 #define CHECK(c) do{if(!(c))return __LINE__;}while(0)
 extern "C" int check(){
+  AxisStats stats;
+  stats.add(0);stats.add(2);stats.add(0);
+  CHECK(stats.codes==2&&stats.window.span()==2&&stats.travel.span()==2);
+  stats.window={};
+  stats.add(4095);stats.add(4094);
+  CHECK(stats.codes==4&&stats.window.span()==1&&stats.travel.span()==4095);
+  for(int i=0;i<4096;++i)stats.add(i);
+  CHECK(stats.codes==4096);
+  stats={};stats.add(4095);
+  CHECK(stats.codes==1&&stats.window.span()==0&&stats.travel.lo==4095);
+  CHECK(percent(0)==0&&percent(3199)==0&&percent(3200)==1);
+  CHECK(percent(3500)==10&&percent(3600)==30&&percent(3700)==50);
+  CHECK(percent(4000)==75&&percent(4200)==100&&percent(4350)==100);
+  for(int mv=1;mv<4500;mv++)CHECK(percent(mv)>=percent(mv-1));
   for(int j=0;j<2;++j){
     Config c=defaults(j);CHECK(c.valid());
     for(int r=0;r<2;r++){
@@ -19,6 +34,16 @@ extern "C" int check(){
   CHECK(timedOut(300000,0)&&!timedOut(299999,0)&&timedOut(299990,0xfffffff6));
   CHECK(!unlock(Shipping,1,9000)&&!unlock(Shipping,3,4999)&&unlock(Shipping,3,5000));
   CHECK(!unlock(Off,1,9999)&&unlock(Off,3,5000));
+  for(int buttons=0;buttons<=3;buttons++){
+    CHECK(unlock(Ready,buttons,0));
+    CHECK(unlock(Shipping,buttons,60000)==(buttons==3));
+  }
+  CHECK(!moved(640,0)&&moved(641,0)&&!moved(0,640)&&moved(0,641));
+  CHECK(!timedOut(299989,0xfffffff6)&&period(59990,0xfffffff6)==40);
+  // USB bench, no harness. The off reading drifts after enabling either pull.
+  CHECK(classify(244,3297,1376)==Unknown&&classify(173,3296,1002)==Unknown);
+  CHECK(classify(235,3297,1381)==Unknown&&classify(160,3297,1001)==Unknown);
+  CHECK(classify(221,3297,1391)==Unknown&&classify(150,3297,1008)==Unknown);
   CHECK(classify(0,2100,16)==Junior&&classify(1600,2300,1590)==Tandy);
   CHECK(classify(0,4095,0)==Unknown&&classify(0,0,0)==Unknown);
   CHECK(classify(700,2100,1300)==Unknown&&classify(100,2000,100)==Unknown);

@@ -1,5 +1,6 @@
 # Optional independent Clang compile check using Espressif's headers on Windows.
-param([string]$zig='zig',[string]$data="$HOME\AppData\Local\Arduino15")
+param([string]$zig='zig',[string]$data="$HOME\AppData\Local\Arduino15",
+      [string]$NimBLE="$PSScriptRoot\..\build\deps\NimBLE_Arduino-2.5.1")
 $core="$data\packages\esp32\hardware\esp32\3.3.11"
 $sdk="$data\packages\esp32\tools\esp32c6-libs\3.3.11"
 if(!$env:ZIG_LIB_DIR){ throw 'Set ZIG_LIB_DIR to the Zig lib directory' }
@@ -10,7 +11,7 @@ $inc=@("$rv\c++\14.2.0","$rv\c++\14.2.0\riscv32-esp-elf","$sdk\qio_qspi\include"
 $inc+=(Get-Content "$sdk\flags\includes" -Raw).Trim().Split(' ')|Where-Object {$_ -and $_ -ne '-iwithprefixbefore'}|ForEach-Object {"$sdk\include\$_"}
 $inc+=$rv
 $inc+='WiFi','Network','WebServer','FS','Preferences','Update','Hash','NetworkClientSecure','ESP32','SPI','Wire'|ForEach-Object {"$core\libraries\$_\src"}
-$inc+=@("C:\Arduino\libraries\NimBLE-Arduino\src","C:\Arduino\libraries\ESP32-BLE-Gamepad")
+$inc+=@("$NimBLE\src","C:\Arduino\libraries\ESP32-BLE-Gamepad")
 $flags=(Get-Content "$sdk\flags\defines" -Raw).Trim().Replace('\"','"').Split(' ')
 $flags+=$inc|ForEach-Object {"-I$_"}
 $flags.Replace('\','/').Replace('"','\"') | Set-Content "$env:TEMP\tdj.rsp"

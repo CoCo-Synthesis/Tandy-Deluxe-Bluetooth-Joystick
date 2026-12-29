@@ -1,16 +1,49 @@
-# Tandy Deluxe Wireless Joystick Mod v2.0.0-alpha.2
+# Tandy Deluxe Wireless Joystick Mod v2.0.0-alpha.3
 
 One FireBeetle 2 ESP32-C6 (DFR1075) firmware for the Tandy Deluxe three-terminal conversion and stock IBM PCjr two-terminal pots. This branch keeps the original sketch and its wiring photos in the parent directory. Use the v2 sketch for the PCjr harness below. The stock Tandy guide's rewiring steps do not apply to this harness.
 
-**Experimental.** Verify the linked sketch size and test both harnesses on the bench before installation. The charging port can stay two-wire. Configure the unit and record its key before sealing the case. The default PC Bluetooth identity, two buttons and X/Y axes are retained. The older alternate Android and PS1 modes are outside this build.
+**Experimental.** Both harnesses need physical testing before release. The charging port can stay two-wire. Configure the unit and record its key before sealing the case. The default PC Bluetooth identity, two buttons and X/Y axes are retained. The older alternate Android and PS1 modes are outside this build.
 
 ## Initial setup
 
-1. Use Arduino-ESP32 3.3.11, ESP32-BLE-Gamepad 0.7.3 and NimBLE-Arduino 2.3.4. Open Deluxe/Deluxe.ino. Select DFRobot FireBeetle 2 ESP32-C6, 4 MB, Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS), USB CDC On Boot enabled. Board profile and partition scheme are pinned in build.ps1. Run that script from PowerShell for a compile-only build. It checks the application size and family marker and prints the SHA-256.
+1. Use Arduino-ESP32 3.3.11, ESP32-BLE-Gamepad 0.7.3 and [NimBLE-Arduino 2.5.1](https://github.com/h2zero/NimBLE-Arduino/releases/tag/2.5.1) for its C6 compatibility fix. Open Deluxe/Deluxe.ino. Select DFRobot FireBeetle 2 ESP32-C6, 4 MB, Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS), USB CDC On Boot enabled. Run build.ps1 from PowerShell for a compile-only build. It verifies both slot offsets and sizes, the C6 image headers, the family marker and the application inside the merged image. It prints the application SHA-256.
 2. First installation requires the FireBeetle's own data USB port. Use Arduino Upload with the full partition layout before sealing the case. The old firmware cannot install this release wirelessly. Back up prior settings before repartitioning. Keep a service unit open during tests.
 3. With the joystick awake, send a single question mark via the USB serial monitor at 115200. Record the randomly generated 24-character Wi-Fi password for this unit. Give it to the owner on a setup card. Get the key before assembly. Erasing flash loses the key, calibration and lock. Serial access is also available in setup mode.
 4. Center the stick. With no saved configuration the board tests both axes with internal pulls off, up and off again. It requires both axes to agree for three consecutive probes before saving a profile. Readings near ground, clipped high, unstable or mixed can leave the profile pending. Move both axes toward center and hold still. Probing retries every half second while awake. Pending axes report neutral.
-5. At 115200 baud send i for profile, mapped axes, button mask and estimated battery percentage. Send s for setup. Confirm the physical directions, capture calibration and test the saved settings after a power cycle. A stored profile, including an alpha.1 calibration, wins over detection. Use Detect again in setup to clear only the profile and calibration after a harness swap.
+5. At 115200 baud send `i` for status or `s` for setup. Confirm the physical directions, capture calibration and test the saved settings after a power cycle. A stored profile, including an alpha.1 calibration, wins over detection. Use Detect again in setup to clear only the profile and calibration after a harness swap.
+
+The script defaults to C:\Arduino\libraries. Use `-Libraries` for another parent folder and `-NimBLE` for the exact NimBLE library directory. If necessary the script can extract the matching cached Arduino library ZIP into the ignored build folder. No global library is replaced. Running on this Windows machine requires a normal host process with access to the Espressif toolchain and serial device.
+
+## USB bench diagnostics
+
+Use the board's data USB connection at 115200 baud. Wait until the eight-second OTA trial finishes. Single characters work without a newline.
+
+| Key | Action |
+|---|---|
+| `i` | Show firmware, active profile, last filtered X/Y, instantaneous button mask, divider mV and estimated percentage, BLE connection, OTA slot, trial, wake cause and uptime in ms |
+| `a` | Show Bluetooth and setup AP addresses for matching this USB unit. Keep them private |
+| `d` | Start or reset a five-minute diagnostic session. Run three independent wiring probes and sample using the saved profile or the new result if pending |
+| `j` | Repeat with temporary PCjr pull-ups, even if the probe is inconclusive |
+| `q` | Leave diagnostics and resume normal operation |
+| `t` | During diagnostics with buttons released, enter deep sleep with normal button wake and an extra ten-second timer for this sleep only |
+
+1. Center the stick and send `d`. Compare both axis triples (pull off, up, off), individual classifications, three-probe result and active profile. A disagreement can indicate an old calibration or an ambiguous electrical reading. Diagnostics do not overwrite the stored profile. Automatic detection resumes after exit. During diagnostics BLE sends neutral controls, and power gestures and inactivity sleep are suspended.
+2. Hold still for several seconds. Each 200 ms line shows the latest trimmed raw ADC pair and debounced fire buttons. Read `pp` just before each one-second window resets for stationary peak-to-peak jitter in ADC counts. Movement in a window counts toward its span.
+3. Sweep each axis slowly across its full travel and back. Record the session minimum and maximum (`range`) and distinct 12-bit ADC values (`codes`). Noise can increase that count and a fast sweep can skip codes. This measures sampled coverage. Measure repeatable positions and Windows HID resolution separately. Repeat with the other axis held at each end. Send `d` at each test position for fresh triples.
+4. Check buttons individually and together. Send `q` before testing normal gestures or Windows input. The `i` axis values remain at their last play readings during diagnostics. The [DFRobot divider conversion](https://wiki.dfrobot.com/dfr1075/docs/17359) uses twice the measured GPIO0 millivolts. USB power alone cannot establish cell charge.
+
+Optional command-line capture with Python 3 and pyserial, from the repository root, after verifying the port with esptool:
+
+```powershell
+python v2/tests/bench.py PORT --seconds 30
+python v2/tests/bench.py PORT --pcjr --seconds 10
+python v2/tests/bench.py PORT --ble
+python v2/tests/bench.py PORT --hid --seconds 30
+```
+
+Replace PORT with the verified USB port. Close other serial monitors first. The `--ble` option requires Bleak and pairs the board with the host. It targets only the address obtained from the USB board and checks authentication against serial status.
+
+After pairing, use `--hid` on Windows with the Python hidapi package. It matches the USB radio address in the Windows device tree, then reads normal gamepad reports during a sweep. It reports the X/Y range, distinct values and button masks (0 released, 1 main, 2 second, 3 both). Leave diagnostics first. Pending wiring produces neutral reports. Compare a slow sweep and a stationary capture separately.
 
 ## Seven-position harness
 
